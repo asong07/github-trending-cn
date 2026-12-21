@@ -1,0 +1,11 @@
+{
+  "name": "github-trending-cn",
+  "version": "0.1.0",
+  "description": "每天自动抓取 GitHub Trending，用 AI 生成中文速览",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/index.mjs"
+  }
+}

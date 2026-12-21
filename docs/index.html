@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GitHub Trending 中文日报</title>
+  <meta name="description" content="每天自动抓取 GitHub Trending，用 AI 生成中文速览" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>" />
+  <style>
+    :root {
+      --bg: #0d1117; --panel: #161b22; --border: #30363d; --text: #e6edf3; --muted: #8b949e;
+      --accent: #f78166; --accent2: #7ee787; --link: #58a6ff;
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg: #f6f8fa; --panel: #ffffff; --border: #d0d7de; --text: #1f2328; --muted: #59636e; --accent: #cf222e; --accent2: #1a7f37; --link: #0969da; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+    header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+    h1 { margin: 0; font-size: 26px; }
+    h1 small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+    select, .chip { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 14px; cursor: pointer; }
+    .hero { background: linear-gradient(135deg, rgba(247,129,102,.15), rgba(126,231,135,.1)); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; }
+    .hero h2 { margin: 0 0 10px; font-size: 19px; }
+    .hero ul { margin: 0; padding-left: 20px; }
+    .hero li { margin: 4px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .grid { display: grid; gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: start; transition: transform .15s, border-color .15s; }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .rank { font-size: 22px; font-weight: 700; color: var(--muted); text-align: center; }
+    .card:nth-child(-n+3) .rank { color: var(--accent); }
+    .name { font-size: 17px; font-weight: 600; word-break: break-all; }
+    .name span { color: var(--muted); font-weight: 400; }
+    .summary { margin: 6px 0 4px; }
+    .desc { color: var(--muted); font-size: 13px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: var(--muted); font-size: 13px; align-items: center; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
+    .tag { border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; font-size: 12px; }
+    .today { text-align: right; white-space: nowrap; }
+    .today b { display: block; font-size: 18px; color: var(--accent2); }
+    .today small { color: var(--muted); }
+    footer { margin-top: 32px; color: var(--muted); font-size: 13px; text-align: center; }
+    .empty { text-align: center; color: var(--muted); padding: 60px 0; }
+    @media (max-width: 600px) { .card { grid-template-columns: 28px 1fr; } .today { grid-column: 2; text-align: left; } .today b { display: inline; margin-right: 4px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🔥 GitHub Trending 中文日报<small>每天 3 分钟，看完开源圈在火什么</small></h1>
+      <select id="date" aria-label="选择日期"></select>
+    </header>
+    <section id="hero"></section>
+    <nav class="chips" id="chips"></nav>
+    <main class="grid" id="list"><div class="empty">加载中…</div></main>
+    <footer id="foot"></footer>
+  </div>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fmt = (n) => (n >= 10000 ? (n / 1000).toFixed(1) + 'k' : (n || 0).toLocaleString('en-US'));
+    let report = null, filter = '全部';
+
+    async function load(date) {
+      const res = await fetch(`data/${date}.json`);
+      report = await res.json();
+      filter = '全部';
+      history.replaceState(null, '', `#${date}`);
+      render();
+    }
+
+    function render() {
+      const { headline, highlights = [], repos = [], ai, generatedAt } = report;
+      $('#hero').innerHTML = headline || highlights.length
+        ? `<div class="hero"><h2>💡 ${esc(headline || '今日看点')}</h2><ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>`
+        : '';
+
+      const cats = ['全部', ...new Set(repos.map((r) => r.category).filter(Boolean))];
+      $('#chips').innerHTML = cats.length > 1
+        ? cats.map((c) => `<button class="chip ${c === filter ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}${c === '全部' ? '' : ' · ' + repos.filter((r) => r.category === c).length}</button>`).join('')
+        : '';
+
+      const list = repos.filter((r) => filter === '全部' || r.category === filter);
+      $('#list').innerHTML = list.map((r) => `
+        <article class="card">
+          <div class="rank">${r.rank}</div>
+          <div>
+            <a class="name" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.owner)} /</span> ${esc(r.name)}</a>
+            ${r.summary ? `<div class="summary">${esc(r.summary)}</div>` : ''}
+            ${r.description ? `<div class="desc">${esc(r.description)}</div>` : ''}
+            <div class="meta">
+              ${r.language ? `<span><i class="dot" style="background:${esc(r.languageColor || '#888')}"></i>${esc(r.language)}</span>` : ''}
+              <span>⭐ ${fmt(r.stars)}</span><span>🍴 ${fmt(r.forks)}</span>
+              ${(r.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}
+            </div>
+          </div>
+          <div class="today"><b>+${fmt(r.starsToday)}</b><small>今日 star</small></div>
+        </article>`).join('') || '<div class="empty">没有数据</div>';
+
+      $('#foot').innerHTML = `数据来源 <a href="https://github.com/trending" target="_blank">GitHub Trending</a> · 生成于 ${esc(generatedAt || '')}` +
+        (ai ? ` · 摘要由 ${esc(ai.model)} 生成，仅供参考` : '') +
+        ` · <a href="https://github.com/asong07/github-trending-cn" target="_blank">源码</a>`;
+    }
+
+    $('#chips').addEventListener('click', (e) => {
+      const c = e.target.closest('.chip')?.dataset.c;
+      if (c) { filter = c; render(); }
+    });
+    $('#date').addEventListener('change', (e) => load(e.target.value));
+
+    (async () => {
+      try {
+        const idx = await (await fetch('data/index.json')).json();
+        $('#date').innerHTML = idx.dates.map((d) => `<option>${d}</option>`).join('');
+        const want = location.hash.slice(1);
+        const date = idx.dates.includes(want) ? want : idx.latest;
+        $('#date').value = date;
+        await load(date);
+      } catch (e) {
+        $('#list').innerHTML = `<div class="empty">暂无数据（${esc(e.message)}）</div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
