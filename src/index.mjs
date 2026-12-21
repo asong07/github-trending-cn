@@ -1,10 +1,14 @@
 #!/usr/bin/env node
-// 入口：抓取 → AI 摘要 → 写入 docs/data/*.json、daily/*.md、README.md
+// 入口：抓取 → 补充详情 → 中文化 → 分类 → (可选 AI) → 数据看点 → 输出
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetchTrending } from './trending.mjs';
+import { enrich } from './enrich.mjs';
+import { translateAll } from './translate.mjs';
+import { classify } from './classify.mjs';
 import { summarize } from './ai.mjs';
+import { loadHistory, annotate, buildInsights } from './insights.mjs';
 import { renderDaily, renderReadme } from './render.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,35 +28,47 @@ async function readJson(file, fallback) {
 async function main() {
   const date = process.env.REPORT_DATE || today();
   console.log(`📅 生成 ${date} 的日报`);
+  await mkdir(DATA_DIR, { recursive: true });
 
   const list = await fetchTrending({ since: 'daily' });
   console.log(`✅ 抓取到 ${list.length} 个仓库`);
+  const repos = list.map((r, i) => ({ rank: i + 1, ...r, summary: '', summarySource: '', topics: [] }));
 
-  const ai = await summarize(list);
-  const repos = list.map((r, i) => {
-    const s = ai?.byRepo.get(r.fullName.toLowerCase());
-    return {
-      rank: i + 1,
-      ...r,
-      summary: s?.summary || '',
-      category: s?.category || '',
-      tags: Array.isArray(s?.tags) ? s.tags.slice(0, 3) : [],
-    };
-  });
+  await enrich(repos);
+
+  const tr = await translateAll(repos, join(DATA_DIR, 'translations.json'));
+  console.log(`🌐 中文化：原生中文 ${tr.native}，缓存 ${tr.cached}，新翻译 ${tr.translated}，失败 ${tr.failed}`);
+
+  for (const r of repos) Object.assign(r, classify(r));
+
+  // 可选：配置了 AI Key 时用 AI 覆盖摘要与分类
+  const ai = await summarize(repos);
+  if (ai) {
+    for (const r of repos) {
+      const s = ai.byRepo.get(r.fullName.toLowerCase());
+      if (!s) continue;
+      if (s.summary) Object.assign(r, { summary: s.summary, summarySource: 'ai' });
+      if (s.category) r.category = s.category;
+      if (Array.isArray(s.tags) && s.tags.length) r.tags = s.tags.slice(0, 3);
+    }
+  }
+
+  const index = await readJson(join(DATA_DIR, 'index.json'), { dates: [] });
+  const history = await loadHistory(DATA_DIR, index.dates, date);
+  annotate(repos, history, date);
+  const insights = buildInsights(repos, { hasHistory: history.length > 0 });
 
   const report = {
     date,
     generatedAt: new Date(Date.now() + 8 * 3600_000).toISOString().replace('T', ' ').slice(0, 16) + ' (UTC+8)',
-    headline: ai?.headline || '',
-    highlights: ai?.highlights || [],
+    headline: ai?.headline || insights.headline,
+    highlights: [...(ai?.highlights || []), ...insights.highlights].slice(0, 7),
     ai: ai ? { provider: ai.provider, model: ai.model } : null,
+    note: ai ? `摘要由 ${ai.model} 生成，仅供参考` : '中文简介为机器翻译（MyMemory），分类与看点由规则自动生成',
     repos,
   };
 
-  await mkdir(DATA_DIR, { recursive: true });
   await writeFile(join(DATA_DIR, `${date}.json`), JSON.stringify(report, null, 2));
-
-  const index = await readJson(join(DATA_DIR, 'index.json'), { dates: [] });
   index.dates = [...new Set([date, ...index.dates])].sort().reverse();
   index.latest = index.dates[0];
   await writeFile(join(DATA_DIR, 'index.json'), JSON.stringify(index, null, 2));

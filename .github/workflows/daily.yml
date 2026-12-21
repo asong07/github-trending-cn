@@ -24,6 +24,8 @@ jobs:
 
       - name: Generate report
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MYMEMORY_EMAIL: ${{ vars.MYMEMORY_EMAIL }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ vars.OPENAI_BASE_URL }}
           AI_MODEL: ${{ vars.AI_MODEL }}

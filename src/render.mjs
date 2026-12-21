@@ -1,10 +1,12 @@
-// 生成 Markdown 日报 / README / 数据索引
+// 生成 Markdown 日报 / README
 
 const fmt = (n) => (n >= 10000 ? (n / 1000).toFixed(1) + 'k' : n.toLocaleString('en-US'));
 const esc = (s = '') => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
+const badges = (r) => (r.isNew ? ' 🆕' : '') + (r.streak >= 2 ? ` 🔥${r.streak}天` : '');
+
 export function renderDaily(report) {
-  const { date, headline, highlights, repos, ai } = report;
+  const { date, headline, highlights, repos } = report;
   const lines = [];
   lines.push(`# 🔥 GitHub Trending 中文日报 · ${date}`, '');
   if (headline) lines.push(`> **${headline}**`, '');
@@ -14,22 +16,24 @@ export function renderDaily(report) {
     lines.push('');
   }
 
-  // 按分类分组
+  // 按分类分组（分类顺序按项目数量）
   const groups = new Map();
   for (const r of repos) {
-    const c = r.category || '全部';
+    const c = r.category || '其他';
     if (!groups.has(c)) groups.set(c, []);
     groups.get(c).push(r);
   }
+  const sorted = [...groups].sort((a, b) => b[1].length - a[1].length);
 
   lines.push('## 📈 今日上榜', '');
-  for (const [cat, list] of groups) {
-    if (groups.size > 1) lines.push(`### ${cat}`, '');
+  for (const [cat, list] of sorted) {
+    lines.push(`### ${cat}（${list.length}）`, '');
     lines.push('| # | 项目 | 简介 | 语言 | ⭐ 总数 | 🔥 今日 |', '|:-:|---|---|:-:|--:|--:|');
     for (const r of list) {
       const intro = r.summary || r.description || '—';
+      const tags = r.tags?.length ? ' ' + r.tags.map((t) => `\`${esc(t)}\``).join(' ') : '';
       lines.push(
-        `| ${r.rank} | [**${esc(r.fullName)}**](${r.url}) | ${esc(intro)} | ${esc(r.language || '—')} | ${fmt(r.stars)} | +${fmt(r.starsToday)} |`
+        `| ${r.rank} | [**${esc(r.fullName)}**](${r.url})${badges(r)} | ${esc(intro)}${tags} | ${esc(r.language || '—')} | ${fmt(r.stars)} | +${fmt(r.starsToday)} |`
       );
     }
     lines.push('');
@@ -38,7 +42,7 @@ export function renderDaily(report) {
   lines.push('---', '');
   lines.push(
     `<sub>数据来源：[GitHub Trending](https://github.com/trending) · 生成时间 ${report.generatedAt}` +
-      (ai ? ` · 摘要由 ${ai.model} 生成，仅供参考` : ' · 未启用 AI 摘要') +
+      (report.note ? ` · ${report.note}` : '') +
       '</sub>',
     ''
   );
@@ -55,7 +59,9 @@ export function renderReadme(latest, history) {
 
 # 🔥 GitHub Trending 中文日报
 
-每天自动抓取 GitHub Trending，用 AI 生成中文速览，帮你 3 分钟看完今天开源圈在火什么。
+每天自动抓取 GitHub Trending，生成中文速览，帮你 3 分钟看完今天开源圈在火什么。
+
+**零配置 · 免 API Key · 纯 GitHub Actions 运行**
 
 [📖 在线阅读](https://asong07.github.io/github-trending-cn/) · [🗂 历史归档](daily/) · [⚙️ 自己部署一份](#-自己部署)
 
@@ -67,30 +73,37 @@ ${body}
 
 ${archive || '暂无'}
 
+## ✨ 工作原理
+
+| 环节 | 做法 | 需要 Key？ |
+|---|---|:-:|
+| 抓取 | 解析 [github.com/trending](https://github.com/trending) 页面 | ❌ |
+| 详情 | GitHub GraphQL 补充创建时间、topics（Actions 自带 \`GITHUB_TOKEN\`） | ❌ |
+| 中文简介 | 原生中文直接用；英文走 [MyMemory](https://mymemory.translated.net/) 免费翻译，并缓存结果 | ❌ |
+| 分类 / 标签 | 关键词 + topics 规则匹配 | ❌ |
+| 今日看点 | 基于历史数据计算：涨星榜、新秀、爆发力、连续上榜、新面孔、大厂、语言分布 | ❌ |
+| AI 摘要 | 可选增强，配置任意 OpenAI 兼容接口后自动启用 | 可选 |
+
 ## 🚀 自己部署
 
 1. Fork 本仓库
 2. 进入 **Settings → Actions → General**，把 *Workflow permissions* 设为 **Read and write**
 3. （可选）进入 **Settings → Pages**，Source 选 \`Deploy from a branch\`，目录选 \`/docs\`
-4. （可选，开启 AI 中文摘要）在 **Settings → Secrets and variables → Actions** 中配置：
-   - Secret \`OPENAI_API_KEY\`：你的 API Key
-   - Variable \`OPENAI_BASE_URL\` 和 \`AI_MODEL\`：见下表
-5. 到 **Actions** 页面手动运行一次 \`Daily Trending\`，之后每天北京时间 08:00 自动更新
+4. 到 **Actions** 页面手动运行一次 \`Daily Trending\`，之后每天北京时间 08:00 自动更新
 
-| 服务 | OPENAI_BASE_URL | AI_MODEL |
+**可选配置**（Settings → Secrets and variables → Actions）：
+
+| 名称 | 类型 | 作用 |
 |---|---|---|
-| DeepSeek | \`https://api.deepseek.com/v1\` | \`deepseek-chat\` |
-| Google Gemini | \`https://generativelanguage.googleapis.com/v1beta/openai\` | \`gemini-2.5-flash\` |
-| 通义千问 | \`https://dashscope.aliyuncs.com/compatible-mode/v1\` | \`qwen-plus\` |
-| OpenAI | \`https://api.openai.com/v1\` | \`gpt-4.1-mini\` |
-
-不配置 Key 也能正常运行，只是展示仓库原始英文描述。
+| \`MYMEMORY_EMAIL\` | Variable | 填一个邮箱，MyMemory 免费翻译额度从每天约 5000 字符提升到 50000 |
+| \`OPENAI_API_KEY\` | Secret | 启用 AI 摘要 |
+| \`OPENAI_BASE_URL\` / \`AI_MODEL\` | Variable | 例如 DeepSeek：\`https://api.deepseek.com/v1\` / \`deepseek-chat\` |
 
 ## 🛠 本地运行
 
 \`\`\`bash
 # 需要 Node.js 18+，零依赖
-OPENAI_API_KEY=sk-xxx OPENAI_BASE_URL=https://api.deepseek.com/v1 AI_MODEL=deepseek-chat node src/index.mjs
+GITHUB_TOKEN=$(gh auth token) node src/index.mjs
 \`\`\`
 
 ## 📄 License

@@ -1,9 +1,9 @@
-// AI 中文摘要：支持任意 OpenAI 兼容接口（OPENAI_API_KEY + OPENAI_BASE_URL + AI_MODEL），
+// 可选的 AI 增强：支持任意 OpenAI 兼容接口（OPENAI_API_KEY + OPENAI_BASE_URL + AI_MODEL），
 // 例如 DeepSeek、Gemini、通义千问、Kimi、OpenAI 等。
 // （注：GitHub Models 已于 2026-07 下线，不再支持。）
-// 没有可用凭据时返回 null，主流程会降级为仅展示原始描述。
+// 没有配置时返回 null，主流程使用免 Key 模式（机器翻译 + 规则分类 + 数据看点）。
 
-export const CATEGORIES = ['AI / Agent', '开发工具', '前端 / 设计', '后端 / 基础设施', '数据 / 学习资源', '安全', '其他'];
+import { CATEGORIES } from './classify.mjs';
 
 function resolveProvider() {
   if (process.env.OPENAI_API_KEY) {
@@ -56,7 +56,7 @@ const SYSTEM = `你是一名资深开源观察者，为中文开发者撰写「G
 export async function summarize(repos) {
   const provider = resolveProvider();
   if (!provider) {
-    console.warn('⚠️  未找到 AI 凭据，跳过中文摘要（设置 OPENAI_API_KEY 即可启用）');
+    console.log('ℹ️  未配置 AI Key，使用免 Key 模式');
     return null;
   }
   const input = repos.map((r) => ({

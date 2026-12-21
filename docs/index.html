@@ -41,6 +41,10 @@
     .meta { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: var(--muted); font-size: 13px; align-items: center; }
     .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
     .tag { border: 1px solid var(--border); border-radius: 6px; padding: 0 6px; font-size: 12px; }
+    .badge { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 2px; }
+    .badge.new { background: rgba(126,231,135,.18); color: var(--accent2); }
+    .badge.hot { background: rgba(247,129,102,.18); color: var(--accent); }
+    .badge.young { background: rgba(88,166,255,.18); color: var(--link); }
     .today { text-align: right; white-space: nowrap; }
     .today b { display: block; font-size: 18px; color: var(--accent2); }
     .today small { color: var(--muted); }
@@ -65,6 +69,17 @@
     const $ = (s) => document.querySelector(s);
     const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const fmt = (n) => (n >= 10000 ? (n / 1000).toFixed(1) + 'k' : (n || 0).toLocaleString('en-US'));
+    const md = (s = '') => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    const badges = (r) => {
+      let h = '';
+      if (r.isNew) h += '<span class="badge new">🆕 首次上榜</span>';
+      if (r.streak >= 2) h += `<span class="badge hot">🔥 连续 ${r.streak} 天</span>`;
+      if (r.createdAt) {
+        const days = Math.round((Date.now() - Date.parse(r.createdAt)) / 86400000);
+        if (days <= 60) h += `<span class="badge young">🐣 ${Math.max(days, 1)} 天新项目</span>`;
+      }
+      return h;
+    };
     let report = null, filter = '全部';
 
     async function load(date) {
@@ -76,9 +91,9 @@
     }
 
     function render() {
-      const { headline, highlights = [], repos = [], ai, generatedAt } = report;
+      const { headline, highlights = [], repos = [], note, generatedAt } = report;
       $('#hero').innerHTML = headline || highlights.length
-        ? `<div class="hero"><h2>💡 ${esc(headline || '今日看点')}</h2><ul>${highlights.map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div>`
+        ? `<div class="hero"><h2>💡 ${esc(headline || '今日看点')}</h2><ul>${highlights.map((h) => `<li>${md(h)}</li>`).join('')}</ul></div>`
         : '';
 
       const cats = ['全部', ...new Set(repos.map((r) => r.category).filter(Boolean))];
@@ -91,9 +106,9 @@
         <article class="card">
           <div class="rank">${r.rank}</div>
           <div>
-            <a class="name" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.owner)} /</span> ${esc(r.name)}</a>
+            <a class="name" href="${esc(r.url)}" target="_blank" rel="noopener"><span>${esc(r.owner)} /</span> ${esc(r.name)}</a>${badges(r)}
             ${r.summary ? `<div class="summary">${esc(r.summary)}</div>` : ''}
-            ${r.description ? `<div class="desc">${esc(r.description)}</div>` : ''}
+            ${r.description && r.summary !== r.description ? `<div class="desc">${esc(r.description)}</div>` : ''}
             <div class="meta">
               ${r.language ? `<span><i class="dot" style="background:${esc(r.languageColor || '#888')}"></i>${esc(r.language)}</span>` : ''}
               <span>⭐ ${fmt(r.stars)}</span><span>🍴 ${fmt(r.forks)}</span>
@@ -104,7 +119,7 @@
         </article>`).join('') || '<div class="empty">没有数据</div>';
 
       $('#foot').innerHTML = `数据来源 <a href="https://github.com/trending" target="_blank">GitHub Trending</a> · 生成于 ${esc(generatedAt || '')}` +
-        (ai ? ` · 摘要由 ${esc(ai.model)} 生成，仅供参考` : '') +
+        (note ? ` · ${esc(note)}` : '') +
         ` · <a href="https://github.com/asong07/github-trending-cn" target="_blank">源码</a>`;
     }
 
