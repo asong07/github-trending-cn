@@ -72,16 +72,25 @@ ${archive || '暂无'}
 1. Fork 本仓库
 2. 进入 **Settings → Actions → General**，把 *Workflow permissions* 设为 **Read and write**
 3. （可选）进入 **Settings → Pages**，Source 选 \`Deploy from a branch\`，目录选 \`/docs\`
-4. 到 **Actions** 页面手动运行一次 \`Daily Trending\`，之后每天北京时间 08:00 自动更新
+4. （可选，开启 AI 中文摘要）在 **Settings → Secrets and variables → Actions** 中配置：
+   - Secret \`OPENAI_API_KEY\`：你的 API Key
+   - Variable \`OPENAI_BASE_URL\` 和 \`AI_MODEL\`：见下表
+5. 到 **Actions** 页面手动运行一次 \`Daily Trending\`，之后每天北京时间 08:00 自动更新
 
-AI 摘要默认使用 [GitHub Models](https://github.com/marketplace/models)（Actions 自带的 \`GITHUB_TOKEN\` 即可，免费、无需额外 Key）。
-也可以配置 \`OPENAI_API_KEY\` / \`OPENAI_BASE_URL\` / \`AI_MODEL\` 使用任意 OpenAI 兼容服务（DeepSeek、通义、Kimi 等）。
+| 服务 | OPENAI_BASE_URL | AI_MODEL |
+|---|---|---|
+| DeepSeek | \`https://api.deepseek.com/v1\` | \`deepseek-chat\` |
+| Google Gemini | \`https://generativelanguage.googleapis.com/v1beta/openai\` | \`gemini-2.5-flash\` |
+| 通义千问 | \`https://dashscope.aliyuncs.com/compatible-mode/v1\` | \`qwen-plus\` |
+| OpenAI | \`https://api.openai.com/v1\` | \`gpt-4.1-mini\` |
+
+不配置 Key 也能正常运行，只是展示仓库原始英文描述。
 
 ## 🛠 本地运行
 
 \`\`\`bash
 # 需要 Node.js 18+，零依赖
-GITHUB_TOKEN=$(gh auth token) node src/index.mjs
+OPENAI_API_KEY=sk-xxx OPENAI_BASE_URL=https://api.deepseek.com/v1 AI_MODEL=deepseek-chat node src/index.mjs
 \`\`\`
 
 ## 📄 License

@@ -1,5 +1,6 @@
-// AI 中文摘要：优先 GitHub Models（Actions 内用 GITHUB_TOKEN 免费调用），
-// 也支持任意 OpenAI 兼容接口（OPENAI_API_KEY + OPENAI_BASE_URL）。
+// AI 中文摘要：支持任意 OpenAI 兼容接口（OPENAI_API_KEY + OPENAI_BASE_URL + AI_MODEL），
+// 例如 DeepSeek、Gemini、通义千问、Kimi、OpenAI 等。
+// （注：GitHub Models 已于 2026-07 下线，不再支持。）
 // 没有可用凭据时返回 null，主流程会降级为仅展示原始描述。
 
 export const CATEGORIES = ['AI / Agent', '开发工具', '前端 / 设计', '后端 / 基础设施', '数据 / 学习资源', '安全', '其他'];
@@ -11,15 +12,6 @@ function resolveProvider() {
       url: (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '') + '/chat/completions',
       key: process.env.OPENAI_API_KEY,
       model: process.env.AI_MODEL || 'gpt-4.1-mini',
-    };
-  }
-  const gh = process.env.GITHUB_MODELS_TOKEN || process.env.GITHUB_TOKEN;
-  if (gh) {
-    return {
-      name: 'github-models',
-      url: 'https://models.github.ai/inference/chat/completions',
-      key: gh,
-      model: process.env.AI_MODEL || 'openai/gpt-4.1-mini',
     };
   }
   return null;
@@ -42,7 +34,13 @@ async function chat(provider, messages, timeoutMs = 90_000) {
     });
     const text = await res.text();
     if (!res.ok) throw new Error(`AI 接口 HTTP ${res.status}: ${text.slice(0, 300)}`);
-    const content = JSON.parse(text).choices?.[0]?.message?.content || '{}';
+    let data;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      throw new Error(`AI 接口返回了非 JSON 内容：${text.slice(0, 120)}`);
+    }
+    const content = data.choices?.[0]?.message?.content || '{}';
     return JSON.parse(content.replace(/^```(?:json)?|```$/g, '').trim());
   } finally {
     clearTimeout(t);
@@ -58,7 +56,7 @@ const SYSTEM = `你是一名资深开源观察者，为中文开发者撰写「G
 export async function summarize(repos) {
   const provider = resolveProvider();
   if (!provider) {
-    console.warn('⚠️  未找到 AI 凭据，跳过中文摘要（设置 GITHUB_TOKEN 或 OPENAI_API_KEY 即可启用）');
+    console.warn('⚠️  未找到 AI 凭据，跳过中文摘要（设置 OPENAI_API_KEY 即可启用）');
     return null;
   }
   const input = repos.map((r) => ({
