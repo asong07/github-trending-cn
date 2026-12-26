@@ -51,5 +51,9 @@
  "The best way to control Claude Code, Codex and more from any computer or phone": "从任何电脑或手机控制Claude Code、Codex等工具的最佳方式",
  "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.": "一款轻量级沙盒工具，用于在操作系统级别对任意进程实施文件系统和网络限制，无需容器。",
  "A secure Python sandbox, written in Rust, for code written by AI.": "一个用 Rust 编写的安全 Python 沙盒，用于运行 AI 编写的代码。",
- "Take control of your Volvo.": "掌控您的沃尔沃。"
+ "Take control of your Volvo.": "掌控您的沃尔沃。",
+ "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.": "将亚马逊 Echo（Echo Dot 3、Echo Dot 2、Echo 2）变成本地 Home Assistant 语音卫星。保留亚马逊的麦克风处理和唤醒词引擎，用一个使用ESPHome或Wyoming的小型C守护进程取代Alexa。通过 Music Assistant、蓝牙音箱和代理实现多房间音乐，无需云端。",
+ "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.": "适用于 Android、Windows、macOS 和 Linux 的非官方 Firefox VPN 客户端。可与您的 Mozilla 账户配合使用。",
+ "The Open Standard for Generative UI": "生成式UI的开放标准",
+ "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.": "将请求转化为 2D 游戏画面的智能体技能：角色、动作、地图，现在还有您可以在浏览器中游玩的完整游戏。"
 }
