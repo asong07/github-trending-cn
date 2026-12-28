@@ -61,5 +61,11 @@
  "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.": "适用于 LinkedIn 的 Claude 技能。12项Claude Code和Codex技能，可撰写像人写的LinkedIn帖子、撰写引人注目的评论、分析您的动态并建立发布节奏，所有这些都可以在您的终端上完成。内容工程由Creative Content Crafts提供。麻省理工学院。",
  "An open source design system that's fully customizable and agent ready": "一个完全可定制且支持代理的开源设计系统",
  "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.": "将 PDF 和 Office 文档等复杂文档转换为适用于 LLM 的 Markdown/JSON 格式，供您的 Agentic 工作流使用。",
- "Web UI for the pi coding agent": "Pi 编码代理的 Web UI"
+ "Web UI for the pi coding agent": "Pi 编码代理的 Web UI",
+ "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.": "让您的 AI 代理拥有“眼睛”，能够“看到”整个互联网。阅读和搜索 Twitter、Reddit、YouTube、GitHub、哔哩哔哩、小红书——一个 CLI，零 API 费用。",
+ "Robust Speech Recognition via Large-Scale Weak Supervision": "通过大规模弱监督实现稳健的语音识别",
+ "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).": "基于已修补的Chromium构建的开源反检测指纹浏览器——为AI代理（Claude、GPT/Codex、Antigravity和MCP）提供隔离的配置文件、代理和本地运行时。",
+ "We're rebuilding and open-sourcing the world’s software from scratch.": "我们正在从零开始重建并开源世界的软件。",
+ "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.": "让客服代表使用移动设备。在云端大规模部署真实的 iPhone 和安卓设备。",
+ "A Python framework for GPU-accelerated simulation, robotics, and machine learning.": "一个用于 GPU 加速模拟、机器人和机器学习的 Python 框架。"
 }
