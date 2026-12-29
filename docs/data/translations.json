@@ -67,5 +67,6 @@
  "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).": "基于已修补的Chromium构建的开源反检测指纹浏览器——为AI代理（Claude、GPT/Codex、Antigravity和MCP）提供隔离的配置文件、代理和本地运行时。",
  "We're rebuilding and open-sourcing the world’s software from scratch.": "我们正在从零开始重建并开源世界的软件。",
  "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.": "让客服代表使用移动设备。在云端大规模部署真实的 iPhone 和安卓设备。",
- "A Python framework for GPU-accelerated simulation, robotics, and machine learning.": "一个用于 GPU 加速模拟、机器人和机器学习的 Python 框架。"
+ "A Python framework for GPU-accelerated simulation, robotics, and machine learning.": "一个用于 GPU 加速模拟、机器人和机器学习的 Python 框架。",
+ "Autonomous Hacking Agent for Red Team": "用于红队的自主黑客代理"
 }
