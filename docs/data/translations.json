@@ -81,5 +81,10 @@
  "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.": "Firecrawl是让您的代理更智能的知识基础设施。它将您的代理连接到网络，并连接到我们的万物图书馆 Alexandria。",
  "An agentic skills framework & software development methodology that works.": "一个行之有效的代理技能框架和软件开发方法。",
  "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.": "适用于 Windows、Linux、Hackintosh 和所有可 EFI 引导系统的 UEFI 预驱动 NVIDIA GPU 解锁器（SS+rebar+GPC/TPC 等）（Rust）：SEC2 清理器 -> FWSEC/WPR2 -> 签名引导器 -> 通用任意 PLM 攻击 falcgen 负载。已在大多数 RTX 20、30、40 和 GTX 16 系列上验证。",
- "LIST OF ALL MY JAILBREAKS": "我的所有越狱列表"
+ "LIST OF ALL MY JAILBREAKS": "我的所有越狱列表",
+ "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.": "Shannon是一款用于Web应用程序和API的AI渗透测试工具。它会分析您的源代码，识别攻击向量，并执行真实的漏洞利用，以便在漏洞进入生产环境之前证明其存在。",
+ "🕵️‍♂️ Collect a dossier on a person by username from 30K websites": "🕵️‍♂️ 从 3 万个网站上按用户名收集某人的档案",
+ "🪓 An orchestration engine for background tasks, AI agents, and durable workflows": "🪓 用于后台任务、AI 代理和持久工作流的编排引擎",
+ "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.": "一款开源的远景SuperAgent框架，具备研究、编码和创作能力。在沙盒、记忆、工具、技能、子代理和消息网关的帮助下，它可以处理不同级别的任务，这些任务可能需要几分钟到几小时的时间。",
+ "See, listen, and speak while thinking and acting.": "在思考和行动的同时，看、听和说。"
 }

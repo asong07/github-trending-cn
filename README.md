@@ -10,58 +10,58 @@
 
 </div>
 
-## 📅 最新一期：2026-12-31
+## 📅 最新一期：2027-01-01
 
-> **16 个上榜项目里 14 个属于「AI / Agent」，plugins 以 +2,574 star 领跑**
+> **11 个上榜项目里 7 个属于「AI / Agent」，nv-uefi-unlocker 以 +1,774 star 领跑**
 
 ## 💡 今日看点
 
-- 🚀 涨星最快：**plugins**（+2,574）— Cursor 插件规范和官方插件
-- 💎 爆发力最强：**nv-uefi-unlocker** 今天一天的 star 占总数的 19%
-- 🔁 霸榜：**agent-sprite-forge** 已连续 6 天上榜
-- 🆕 新面孔 7 个：plugins、VoxCPM、marketingskills、firecrawl 等
-- 🧑‍💻 语言分布：Python 6 · TypeScript 2 · Shell 2 · Rust 2
+- 🚀 涨星最快：**nv-uefi-unlocker**（+1,774）— 适用于 Windows、Linux、Hackintosh…
+- 🔁 霸榜：**agent-sprite-forge** 已连续 7 天上榜
+- 🆕 新面孔 5 个：shannon、maigret、hatchet、deer-flow 等
+- 🏢 大厂出品：bytedance/deer-flow
+- 🧑‍💻 语言分布：Python 5 · TypeScript 3 · Shell 1 · Go 1
 
 ## 📈 今日上榜
 
-### AI / Agent（14）
+### AI / Agent（7）
 
 | # | 项目 | 简介 | 语言 | ⭐ 总数 | 🔥 今日 |
 |:-:|---|---|:-:|--:|--:|
-| 1 | [**cursor/plugins**](https://github.com/cursor/plugins) 🆕 | Cursor 插件规范和官方插件 | TypeScript | 33.1k | +2,574 |
-| 2 | [**0x0funky/agent-sprite-forge**](https://github.com/0x0funky/agent-sprite-forge) 🔥6天 | 将请求转化为 2D 游戏画面的 Agent 技能：角色、动作、地图，现在还有你可以在浏览器中游玩的完整游戏。 `Skills` `Agent` `agent-skills` | Python | 15.0k | +2,326 |
-| 3 | [**mattpocock/skills**](https://github.com/mattpocock/skills) 🔥2天 | 真正工程师的技能。直接来自我的.agents 目录。 `Skills` `Agent` | Shell | 362.6k | +1,689 |
-| 4 | [**OpenBMB/VoxCPM**](https://github.com/OpenBMB/VoxCPM) 🆕 | VoxCPM2：用于多语言语音生成、创意语音设计和逼真克隆的无分词器 TTS `语音` `audio` `deeplearning` | Python | 46.9k | +495 |
-| 5 | [**pbakaus/impeccable**](https://github.com/pbakaus/impeccable) 🔥2天 | 适用于你的编程 Agent 的设计词汇。使用“润色”和“加粗”进行引导，使用“点评”和“审核”进行审阅，在交付之前发现 AI 瑕疵。 `Skills` `Agent` `agent-skills` | Rust | 134.2k | +1,065 |
-| 6 | [**BitterSecurity/Decepticon**](https://github.com/BitterSecurity/Decepticon) 🔥3天 | 用于红队的自主黑客 Agent `Agent` `LLM` `ai` | Python | 32.4k | +2,052 |
-| 7 | [**infiniflow/ragflow**](https://github.com/infiniflow/ragflow) 🔥2天 | RAGFlow 是一个原生于 Agent 的数据库：一个检索增强生成 (RAG) 引擎，发展成为上下文基础设施。 `Agent` `ai` `ai-agents` | Go | 97.3k | +635 |
-| 8 | [**thisnick/agent-wechat**](https://github.com/thisnick/agent-wechat) 🔥3天 | 已暂停。最新消息：thisnick.me/updates `Agent` | HTML | 5,795 | +1,024 |
-| 9 | [**coreyhaines31/marketingskills**](https://github.com/coreyhaines31/marketingskills) 🆕 | 适用于 Claude Code 和 AI Agent 的营销技能。转化率优化 (CRO)、文案撰写、搜索引擎优化 (SEO)、分析和增长工程。 `Skills` `Agent` `claude` | JavaScript | 70.1k | +313 |
-| 10 | [**opendatalab/MinerU**](https://github.com/opendatalab/MinerU) | 将 PDF 和 Office 文档等复杂文档转换为适用于 LLM 的 Markdown/JSON 格式，供你的 Agentic 工作流使用。 `Agent` `LLM` `extract-data` | Python | 89.9k | +403 |
-| 11 | [**firecrawl/firecrawl**](https://github.com/firecrawl/firecrawl) 🆕 | Firecrawl 是让你的 Agent 更智能的知识基础设施。它将你的 Agent 连接到网络，并连接到我们的万物图书馆 Alexandria。 `Agent` `LLM` `ai` | TypeScript | 226.6k | +515 |
-| 12 | [**obra/superpowers**](https://github.com/obra/superpowers) 🆕 | 一个行之有效的 Agent 技能框架和软件开发方法。 `Skills` `Agent` `ai` | Shell | 346.2k | +541 |
-| 14 | [**yushui2022/Moltskin-Browser**](https://github.com/yushui2022/Moltskin-Browser) | 基于已修补的 Chromium 构建的开源反检测指纹浏览器——为 AI Agent（Claude、GPT/Codex、Antigravity 和 MCP）提供隔离的配置文件、Agent 和本地运行时。 `MCP` `Agent` `开源` | Python | 2,906 | +520 |
-| 15 | [**NousResearch/hermes-agent**](https://github.com/NousResearch/hermes-agent) 🔥2天 | 与你共同成长的 Agent 商 `Agent` `LLM` `ai` | Python | 278.3k | +776 |
+| 1 | [**0x0funky/agent-sprite-forge**](https://github.com/0x0funky/agent-sprite-forge) 🔥7天 | 将请求转化为 2D 游戏画面的 Agent 技能：角色、动作、地图，现在还有你可以在浏览器中游玩的完整游戏。 `Skills` `Agent` `agent-skills` | Python | 16.1k | +1,260 |
+| 2 | [**mattpocock/skills**](https://github.com/mattpocock/skills) 🔥3天 | 真正工程师的技能。直接来自我的.agents 目录。 `Skills` `Agent` | Shell | 363.8k | +1,489 |
+| 4 | [**opendatalab/MinerU**](https://github.com/opendatalab/MinerU) 🔥2天 | 将 PDF 和 Office 文档等复杂文档转换为适用于 LLM 的 Markdown/JSON 格式，供你的 Agentic 工作流使用。 `Agent` `LLM` `extract-data` | Python | 90.7k | +968 |
+| 6 | [**firecrawl/firecrawl**](https://github.com/firecrawl/firecrawl) 🔥2天 | Firecrawl 是让你的 Agent 更智能的知识基础设施。它将你的 Agent 连接到网络，并连接到我们的万物图书馆 Alexandria。 `Agent` `LLM` `ai` | TypeScript | 227.5k | +1,189 |
+| 7 | [**shinyobjectz/raea**](https://github.com/shinyobjectz/raea) | Render Anything 引擎：告诉你的 AI 要制作什么。使用 TypeScript、Solid 和 Three.js 创建视频、动态图形、3D 和游戏，并在你自己的 GPU 上进行渲染。支持 macOS、Linux 和 Windows。 `Skills` `Agent` `视频` | TypeScript | 9,769 | +318 |
+| 8 | [**hatchet-dev/hatchet**](https://github.com/hatchet-dev/hatchet) 🆕 | 🪓 用于后台任务、AI Agent 和持久工作流的编排引擎 `Agent` `event-driven` `golang` | Go | 8,823 | +35 |
+| 9 | [**bytedance/deer-flow**](https://github.com/bytedance/deer-flow) 🆕 | 一款开源的远景 SuperAgent 框架，具备研究、编码和创作能力。在沙盒、记忆、工具、技能、子 Agent 和消息网关的帮助下，它可以处理不同级别的任务，这些任务可能需要几分钟到几小时的时间。 `Skills` `Agent` `开源` | Python | 88.4k | +376 |
+
+### 安全（2）
+
+| # | 项目 | 简介 | 语言 | ⭐ 总数 | 🔥 今日 |
+|:-:|---|---|:-:|--:|--:|
+| 3 | [**KeygraphHQ/shannon**](https://github.com/KeygraphHQ/shannon) 🆕 | Shannon 是一款用于 Web 应用程序和 API 的 AI 渗透测试工具。它会分析你的源代码，识别攻击向量，并执行真实的漏洞利用，以便在漏洞进入生产环境之前证明其存在。 `安全` `penetration-testing` `pentesting` | TypeScript | 56.1k | +207 |
+| 5 | [**soxoj/maigret**](https://github.com/soxoj/maigret) 🆕 | 🕵️‍♂️ 从 3 万个网站上按用户名收集某人的档案 `osint` `social-network` `identification` | Python | 43.1k | +152 |
 
 ### 后端 / 基础设施（1）
 
 | # | 项目 | 简介 | 语言 | ⭐ 总数 | 🔥 今日 |
 |:-:|---|---|:-:|--:|--:|
-| 13 | [**physicsdolphin/nv-uefi-unlocker**](https://github.com/physicsdolphin/nv-uefi-unlocker) 🆕 | 适用于 Windows、Linux、Hackintosh 和所有可 EFI 引导系统的 UEFI 预驱动 NVIDIA GPU 解锁器（SS+rebar+GPC/TPC 等）（Rust）：SEC2 清理器 -> FWSEC/WPR2 -> 签名引导器 -> 通用任意 PLM 攻击 falcgen 负载。已在大多数 RTX 20、30、40 和 GTX 16 系列上验证。 `ada` `ampere` `gpu-unlock` | Rust | 6,254 | +1,170 |
+| 10 | [**physicsdolphin/nv-uefi-unlocker**](https://github.com/physicsdolphin/nv-uefi-unlocker) 🔥2天 | 适用于 Windows、Linux、Hackintosh 和所有可 EFI 引导系统的 UEFI 预驱动 NVIDIA GPU 解锁器（SS+rebar+GPC/TPC 等）（Rust）：SEC2 清理器 -> FWSEC/WPR2 -> 签名引导器 -> 通用任意 PLM 攻击 falcgen 负载。已在大多数 RTX 20、30、40 和 GTX 16 系列上验证。 `ada` `ampere` `gpu-unlock` | Rust | 8,017 | +1,774 |
 
 ### 其他（1）
 
 | # | 项目 | 简介 | 语言 | ⭐ 总数 | 🔥 今日 |
 |:-:|---|---|:-:|--:|--:|
-| 16 | [**togg53192-cmd/jailbreaks**](https://github.com/togg53192-cmd/jailbreaks) 🆕 | 我的所有越狱列表 | — | 33.2k | +1,164 |
+| 11 | [**OpenBMB/MiniCPM-o**](https://github.com/OpenBMB/MiniCPM-o) 🆕 | 在思考和行动的同时，看、听和说。 `minicpm` `minicpm-v` `multi-modal` | Python | 28.1k | +213 |
 
 ---
 
-<sub>数据来源：[GitHub Trending](https://github.com/trending) · 生成时间 2026-12-31 13:03 (UTC+8) · 中文简介为机器翻译（MyMemory），分类与看点由规则自动生成</sub>
+<sub>数据来源：[GitHub Trending](https://github.com/trending) · 生成时间 2027-01-01 13:26 (UTC+8) · 中文简介为机器翻译（MyMemory），分类与看点由规则自动生成</sub>
 
 ## 🗂 最近归档
 
-[2026-12-31](daily/2026-12/2026-12-31.md) · [2026-12-30](daily/2026-12/2026-12-30.md) · [2026-12-29](daily/2026-12/2026-12-29.md) · [2026-12-28](daily/2026-12/2026-12-28.md) · [2026-12-27](daily/2026-12/2026-12-27.md) · [2026-12-26](daily/2026-12/2026-12-26.md) · [2026-12-25](daily/2026-12/2026-12-25.md) · [2026-12-24](daily/2026-12/2026-12-24.md) · [2026-12-23](daily/2026-12/2026-12-23.md) · [2026-12-22](daily/2026-12/2026-12-22.md) · [2026-12-21](daily/2026-12/2026-12-21.md)
+[2027-01-01](daily/2027-01/2027-01-01.md) · [2026-12-31](daily/2026-12/2026-12-31.md) · [2026-12-30](daily/2026-12/2026-12-30.md) · [2026-12-29](daily/2026-12/2026-12-29.md) · [2026-12-28](daily/2026-12/2026-12-28.md) · [2026-12-27](daily/2026-12/2026-12-27.md) · [2026-12-26](daily/2026-12/2026-12-26.md) · [2026-12-25](daily/2026-12/2026-12-25.md) · [2026-12-24](daily/2026-12/2026-12-24.md) · [2026-12-23](daily/2026-12/2026-12-23.md) · [2026-12-22](daily/2026-12/2026-12-22.md) · [2026-12-21](daily/2026-12/2026-12-21.md)
 
 ## ✨ 工作原理
 
